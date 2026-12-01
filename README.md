@@ -27,7 +27,15 @@ find-emails-in-string /path/to/text-file.txt
 admin@example.org, webmaster@example.org, root@example.org
 ```
 
-Addresses wrapped in `<...>`, `(...)`, quotes or `mailto:` links are found too, a full stop at the end of a sentence is dropped, and duplicates are printed once (in order of first occurrence).
+Addresses wrapped in `<...>`, `(...)`, quotes or `mailto:` links are found too, a full stop at the end of a sentence is dropped, and duplicates are printed once (in order of first occurrence). Duplicates are compared ignoring letter case, so `Jan@Example.org` and `jan@example.org` give one result: the form that appears first.
+
+What is not treated as an address:
+
+- a local part (before `@`) with two dots in a row, ending with a dot, or longer than 64 characters, e.g. `a..b@x.com`;
+- a domain with two dots in a row or a label starting or ending with a hyphen, e.g. `a@x..com`, `a@-x.com`;
+- file names that look like addresses: a domain ending with `.png`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.webp`, `.avif`, `.ico`, `.css`, `.js` or `.map`, e.g. Retina images like `image@2x.png` or versioned assets like `jquery@3.7.js`. A real address in such a domain (`.map` is a real top-level domain) is skipped too.
+
+Searching takes linear time, so a large minified file is processed in milliseconds.
 
 Read from standard input when no file is given or the file is `-`:
 

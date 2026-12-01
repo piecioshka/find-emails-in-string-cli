@@ -32,3 +32,9 @@ describe("find-emails-in-string-cli", () => {
         expect(await finder(FILE_WITHOUT_ANY_EMAILS_PATH)).toEqual("");
     });
 });
+
+describe("findEmails export", () => {
+    it("is available on the default export", () => {
+        expect(finder.findEmails("Write to <a@b.pl>.")).toEqual(["a@b.pl"]);
+    });
+});

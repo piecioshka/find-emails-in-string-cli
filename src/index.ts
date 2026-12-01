@@ -1,23 +1,14 @@
 "use strict";
 
 import fs from "fs";
-import util from "util";
 
-import findEmails from "find-emails-in-string";
-
-const readFile = util.promisify(fs.readFile);
+import { findEmails } from "./find-emails";
 
 const findEmailsInFile = async (filename: string): Promise<string> => {
-    const content = await readFile(filename);
-
-    const clearContent = content
-        .toString()
-        .replace(/\t/g, " ")
-        .replace(/\n/g, " ");
-    const emails = findEmails(clearContent);
-    const uniqueEmails = [...new Set(emails)];
-
-    return uniqueEmails.join(", ");
+    const content = await fs.promises.readFile(filename, "utf8");
+    return findEmails(content).join(", ");
 };
+
+findEmailsInFile.findEmails = findEmails;
 
 export = findEmailsInFile;

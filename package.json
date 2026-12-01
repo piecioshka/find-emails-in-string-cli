@@ -14,12 +14,10 @@
         "check-ts": "tsc --noEmit",
         "prebuild": "rm -rf dist/ types/",
         "build": "tsc",
+        "pretest": "npm run build",
         "test": "vitest run",
         "coverage": "vitest run --coverage",
-        "prepublishOnly": "npm run build"
-    },
-    "dependencies": {
-        "find-emails-in-string": "^1.0.1"
+        "prepack": "npm run build"
     },
     "devDependencies": {
         "@types/node": "^26.1.0",
@@ -36,9 +34,7 @@
     },
     "files": [
         "bin",
-        "demo",
         "dist",
-        "src",
         "types",
         "index.js",
         "package.json",

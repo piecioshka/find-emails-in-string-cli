@@ -27,12 +27,45 @@ find-emails-in-string /path/to/text-file.txt
 admin@example.org, webmaster@example.org, root@example.org
 ```
 
+Addresses wrapped in `<...>`, `(...)`, quotes or `mailto:` links are found too, a full stop at the end of a sentence is dropped, and duplicates are printed once (in order of first occurrence).
+
+Read from standard input when no file is given or the file is `-`:
+
+```bash
+cat x | find-emails-in-string
+curl -s https://example.org | find-emails-in-string -
+```
+
+Options:
+
+```bash
+find-emails-in-string --help       # -h
+find-emails-in-string --version    # -v
+find-emails-in-string --no-fail x  # exit with 0 even when no emails are found
+```
+
+### Exit codes
+
+| Code | Meaning                                             |
+| ---- | --------------------------------------------------- |
+| `0`  | Emails found (or none found with `--no-fail`)       |
+| `1`  | No emails found                                     |
+| `2`  | Error: unreadable file or unknown option (one line) |
+
+## Node.js
+
+```js
+const findEmailsInFile = require("find-emails-in-string-cli");
+
+await findEmailsInFile("notes.txt"); // "a@b.pl, c@d.pl"
+findEmailsInFile.findEmails("Write to <a@b.pl>."); // ["a@b.pl"]
+```
+
 ## Credits
 
-Thanks to [alexemrie](https://github.com/alexemrie) for create package
-[find-emails-in-string](https://github.com/alexemrie/find-emails-in-string).
-
-Great job! 🌟
+Thanks to [alexemrie](https://github.com/alexemrie) for the package
+[find-emails-in-string](https://github.com/alexemrie/find-emails-in-string),
+which versions 1.x of this CLI were built on.
 
 ## License
 
